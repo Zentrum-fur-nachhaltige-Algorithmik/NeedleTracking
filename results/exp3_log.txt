@@ -1,0 +1,107 @@
+
+============================================================================
+E3  regime = in_plane
+============================================================================
+  frames=50  invisible(shaft)=0  invisible(tip)=0
+  frame   0 t= 0.00s  tip err=  0.30 mm  dir err= 0.37 deg  (14167 ms)
+  frame  10 t= 0.50s  tip err=  0.26 mm  dir err= 0.77 deg  ( 5825 ms)
+  frame  20 t= 1.00s  tip err=  0.15 mm  dir err= 0.19 deg  ( 9330 ms)
+  frame  30 t= 1.50s  tip err=  3.87 mm  dir err= 0.17 deg  ( 6065 ms)
+  frame  40 t= 2.00s  tip err=  1.86 mm  dir err= 1.56 deg  ( 5807 ms)
+
+                                     all frames       tip out of plane
+  baseline tip3d med/p90     0.23 /     0.57          n/a (no such frames)
+  model tip3d med/p90        0.38 /     4.83          n/a (no such frames)
+  direction med (deg)    baseline   0.10   model   0.24
+  wall/frame: model 6909 ms, baseline 101 ms
+
+============================================================================
+E3  regime = oblique
+============================================================================
+  frames=50  invisible(shaft)=0  invisible(tip)=9
+  frame   0 t= 0.00s  tip err=  0.40 mm  dir err= 3.11 deg  ( 7930 ms)
+  frame  10 t= 0.50s  tip err=  0.20 mm  dir err= 0.85 deg  ( 8196 ms)
+  frame  20 t= 1.00s  tip err=  1.69 mm  dir err= 0.18 deg  ( 6224 ms)
+  frame  30 t= 1.50s  tip err=  4.21 mm  dir err= 0.56 deg  ( 6431 ms)
+  frame  40 t= 2.00s  tip err=  7.51 mm  dir err= 0.79 deg  ( 4773 ms)
+
+                                     all frames       tip out of plane
+  baseline tip3d med/p90     0.78 /     4.98         5.31 /     7.65
+  model tip3d med/p90        2.93 /     9.23         9.54 /    10.22
+  direction med (deg)    baseline   4.29   model   0.71
+  wall/frame: model 6256 ms, baseline 94 ms
+
+============================================================================
+E3  regime = exit_cv
+============================================================================
+  frames=50  invisible(shaft)=22  invisible(tip)=22
+  frame   0 t= 0.00s  tip err=  0.39 mm  dir err= 0.54 deg  ( 4234 ms)
+  frame  10 t= 0.50s  tip err=  0.27 mm  dir err= 0.64 deg  ( 4035 ms)
+  frame  20 t= 1.00s  tip err=  0.39 mm  dir err= 1.03 deg  ( 4061 ms)
+  frame  30 t= 1.50s  tip err=  2.53 mm  dir err= 0.63 deg  ( 4072 ms)
+  frame  40 t= 2.00s  tip err=  4.31 mm  dir err= 3.17 deg  ( 4114 ms)
+
+                                     all frames       tip out of plane
+  baseline tip3d med/p90     1.22 /    14.82        10.10 /    17.85
+  model tip3d med/p90        1.59 /     7.60         6.57 /     8.01
+  direction med (deg)    baseline   1.80   model   0.56
+  wall/frame: model 4125 ms, baseline 62 ms
+
+============================================================================
+E3  regime = dropout
+============================================================================
+  frames=50  invisible(shaft)=31  invisible(tip)=31
+  frame   0 t= 0.00s  tip err=  0.30 mm  dir err= 0.37 deg  ( 4135 ms)
+  frame  10 t= 0.50s  tip err=  0.98 mm  dir err= 0.16 deg  ( 4065 ms)
+  frame  20 t= 1.00s  tip err=  3.17 mm  dir err= 2.23 deg  ( 4325 ms)
+  frame  30 t= 1.50s  tip err=  4.29 mm  dir err= 2.43 deg  ( 4092 ms)
+  frame  40 t= 2.00s  tip err=  7.11 mm  dir err= 4.18 deg  ( 5661 ms)
+
+                                     all frames       tip out of plane
+  baseline tip3d med/p90     3.32 /     8.86         5.21 /     9.21
+  model tip3d med/p90        3.17 /     5.39         3.60 /     5.22
+  direction med (deg)    baseline  59.11   model   2.24
+  wall/frame: model 4951 ms, baseline 62 ms
+
+============================================================================
+E3  regime = steep
+============================================================================
+  frames=50  invisible(shaft)=0  invisible(tip)=0
+  frame   0 t= 0.00s  tip err=  0.43 mm  dir err= 2.07 deg  ( 7964 ms)
+  frame  10 t= 0.50s  tip err=  0.28 mm  dir err= 0.39 deg  ( 4576 ms)
+  frame  20 t= 1.00s  tip err=  2.56 mm  dir err= 0.20 deg  ( 4807 ms)
+  frame  30 t= 1.50s  tip err=  0.37 mm  dir err= 0.84 deg  ( 4663 ms)
+  frame  40 t= 2.00s  tip err=  0.30 mm  dir err= 0.35 deg  ( 5069 ms)
+
+                                     all frames       tip out of plane
+  baseline tip3d med/p90     0.29 /     1.27          n/a (no such frames)
+  model tip3d med/p90        0.45 /     2.56          n/a (no such frames)
+  direction med (deg)    baseline   0.42   model   0.38
+  wall/frame: model 4897 ms, baseline 113 ms
+
+============================================================================
+E3  regime = bevel
+============================================================================
+  frames=50  invisible(shaft)=0  invisible(tip)=0
+  frame   0 t= 0.00s  tip err=  0.31 mm  dir err= 1.43 deg  ( 4630 ms)
+  frame  10 t= 0.50s  tip err=  0.45 mm  dir err= 2.35 deg  ( 4639 ms)
+  frame  20 t= 1.00s  tip err=  1.68 mm  dir err= 2.54 deg  ( 4621 ms)
+  frame  30 t= 1.50s  tip err=  2.21 mm  dir err= 2.97 deg  ( 4751 ms)
+  frame  40 t= 2.00s  tip err=  0.12 mm  dir err= 2.18 deg  ( 4501 ms)
+
+                                     all frames       tip out of plane
+  baseline tip3d med/p90     0.47 /     0.73          n/a (no such frames)
+  model tip3d med/p90        0.89 /     2.86          n/a (no such frames)
+  direction med (deg)    baseline   2.72   model   2.73
+  wall/frame: model 4833 ms, baseline 73 ms
+
+============================================================================
+E3  ablations on 'oblique'
+============================================================================
+  rayleigh + bg + calibrated amp   tip3d med   0.43 mm  p90   3.46  dir med  0.58 deg
+  l2 instead of rayleigh           tip3d med   0.39 mm  p90   1.28  dir med  8.13 deg
+  amplitude from bootstrap fit     tip3d med   0.40 mm  p90   2.95  dir med  0.52 deg
+  amplitude left free              tip3d med   0.47 mm  p90   3.55  dir med  0.50 deg
+  no background model              tip3d med   8.03 mm  p90  12.62  dir med 64.11 deg
+
+-> results/exp3_tracking.json

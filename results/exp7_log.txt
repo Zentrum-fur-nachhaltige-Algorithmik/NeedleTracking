@@ -1,0 +1,71 @@
+
+============================================================================
+E7.1  the forward model is invariant under reflection about the plane
+============================================================================
+  max over 16 (azimuth, offset) configurations of
+  max_pixel |I(pose) - I(reflected pose)| = 0.000e+00
+
+  It is zero to machine precision, and it is zero for a reason: a
+  B-mode frame is the intersection of the anatomy with ONE plane, and
+  the intersection is unchanged by mirroring the anatomy in that plane.
+  Consequences:
+   * the elevational HALF of the 3-D pose (z, d_z, v_z) is determined
+     only up to sign -- for a single primitive, jointly;
+   * no amount of tracking fixes it: reflection commutes with constant-
+     velocity motion, so the mirrored trajectory fits every frame too;
+   * 'is the tip in front of or behind the plane?' -- the question a
+     clinician actually asks -- is NOT answerable from the image alone.
+  It needs something outside the frame: a needle guide, a steered or
+  biplane acquisition, or an asymmetric elevational beam profile.
+
+============================================================================
+E7.2  the symmetric configuration is a critical point
+============================================================================
+  Gradient of the rendered intensity w.r.t. the elevational coordinates,
+  evaluated at the state a 2-D detector would hand you (z = 0, d_z = 0):
+
+   state azim   state z    d/d(tip_z)      d/d(d_z)
+          0.0      0.00    0.0000e+00    0.0000e+00
+          0.0      0.30   -2.0083e+02    1.9981e+03
+          0.0      1.00   -2.6071e+02    2.5940e+03
+          4.5      0.00    2.0843e+02   -2.1570e+03
+          4.5      0.30    1.5572e+02   -2.3370e+03
+
+  At (azim = 0, z = 0) BOTH gradients are exactly zero: the whole shaft
+  lies in the plane, the configuration is its own mirror image, and it
+  is a critical point.  A tracker initialised there by a 2-D detector
+  never leaves it -- which is precisely what happened before this was
+  found (the tracked out-of-plane offset stayed at 0.000 for every frame
+  of every regime).  `initialise_from_frame` now starts off-plane on
+  purpose; the sign of the break is arbitrary and stays arbitrary.
+
+============================================================================
+E7.3  given the symmetry break, is |z| identifiable?
+============================================================================
+  |z| enters only through the visibility scalar, which multiplies the
+  echo amplitude.  So |z| and the amplitude are degenerate UNLESS
+  something ties the brightness down.  Two things can:
+    (a) a calibrated amplitude (the needle gauge and the machine gain
+        are both known before the needle goes in), or
+    (b) an oblique shaft, whose parts are at different |z| and so give a
+        brightness GRADIENT along the shaft that no global gain mimics.
+
+    azim  true |z|                   free amp         calibrated amp
+                        |z| est      amp est      |z| est         
+     0.0      0.40         0.00         0.78         0.40
+     0.0      1.00         0.20         0.34         1.00
+     0.0      1.80         1.60         0.46         1.80
+     4.5      0.40         0.40         0.94         0.40
+     4.5      1.00         1.00         0.94         1.00
+     4.5      1.80         1.80         0.94         1.80
+
+  |z| error, free amplitude:  azim 0 deg 0.47 mm, azim 4.5 deg 0.00 mm
+  |z| error, calibrated amp:  0.00 mm  (all cases)
+
+  With the amplitude free and the shaft parallel to the plane, |z| is
+  not recoverable at all -- brightness is brightness.  Either an oblique
+  shaft or a calibrated amplitude fixes it, and both are available in
+  practice.  This is the concrete content of the report's 'observability'
+  risk, and it is a stronger constraint than 'weakly observable early'.
+
+-> results/exp7_outofplane.json

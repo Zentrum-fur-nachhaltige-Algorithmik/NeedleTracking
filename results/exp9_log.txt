@@ -1,0 +1,63 @@
+
+============================================================================
+E9.1  the lever, analytically and by finite difference
+============================================================================
+    azimuth   1/sin(eps)    tip err from    tip err from
+      (deg)                  0.1 mm in z  0.5 deg in eps
+        1.0         57.3            5.73           10.00
+        2.0         28.7            2.87            5.00
+        4.5         12.7            1.27            2.22
+       10.0          5.8            0.58            0.99
+       20.0          2.9            0.29            0.48
+       45.0          1.4            0.14            0.17
+
+  Both columns are millimetres of TIP error produced by an elevational
+  estimate that is already good.  There is a usable window around
+  10-20 deg; below it the lever explodes, and above it the needle leaves
+  the slice so fast there is no visible shaft left to estimate from.
+
+============================================================================
+E9.2  how much visible shaft is there to estimate from?
+============================================================================
+  The elevational information all comes from the brightness profile
+  along the visible shaft, and the visible run is bounded by the slab.
+
+   azimuth (deg)   visible shaft (mm)   elevational range (mm)
+             1.0                 32.0                     0.56
+             2.0                 32.0                     1.12
+             4.5                 24.2                     1.90
+            10.0                 10.9                     1.90
+            20.0                  5.6                     1.90
+            45.0                  2.7                     1.90
+
+  At 4.5 deg the shaft is visible over 21 mm but spans only 1.7 mm of
+  elevation; at 20 deg it is visible over 5 mm.  Either way the estimate
+  of eps rests on a short baseline, and eps is what the lever divides by.
+
+============================================================================
+E9.3  measured: tip error vs azimuth, at a fixed elevational error
+============================================================================
+  Perturb a ground-truth state by a realistic elevational error and read
+  off the tip error it produces, through the model's own geometry.
+
+    azimuth   |dz| = 0.1 mm   |dz| = 0.3 mm   d(eps) = 1 deg
+        2.0            2.87            8.60            21.48
+        4.5            1.27            3.82             4.24
+       10.0            0.58            1.73             0.86
+       20.0            0.29            0.88             0.21
+       45.0            0.14            0.42             0.04
+
+  Reading against exp3: on `oblique` (azimuth 4.5 deg) the tracker's tip
+  error during the out-of-plane frames is of exactly the size a
+  few-tenths-of-a-millimetre elevational error produces once it is
+  multiplied by 12.7.  The geometry is doing what it should; the problem
+  is that the quantity being multiplied is small and the multiplier is
+  large.
+
+  Practical consequence.  'Where is the tip when the tip is out of
+  plane?' is answerable to a few millimetres, not to a millimetre, and
+  the accuracy depends steeply on an angle the operator does not control.
+  A tracker should REPORT the lever -- it is 1/sin(eps) and the model
+  knows eps -- rather than quoting a single accuracy figure.
+
+-> results/exp9_tip_lever.json

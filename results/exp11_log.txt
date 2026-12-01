@@ -1,0 +1,39 @@
+
+============================================================================
+E11  error decomposed in the shaft frame, over clutter seeds
+============================================================================
+  axial      = along d_hat (the soft direction)
+  transverse = in-plane, perpendicular to the shaft
+  elevational= out of plane
+
+  in_plane  seed 1:  median axial 0.40  transverse 0.02  elevational 0.07 mm
+                     worst frame t=1.90s, error 5.33 mm, 100% of it axial
+  in_plane  seed 2:  median axial 0.31  transverse 0.04  elevational 0.08 mm
+                     worst frame t=0.95s, error 1.77 mm, 100% of it axial
+  in_plane  seed 3:  median axial 0.76  transverse 0.04  elevational 0.09 mm
+                     worst frame t=0.95s, error 3.55 mm, 100% of it axial
+  bevel     seed 1:  median axial 0.59  transverse 0.13  elevational 0.08 mm
+                     worst frame t=1.70s, error 3.27 mm, 99% of it axial
+  bevel     seed 2:  median axial 0.29  transverse 0.08  elevational 0.03 mm
+                     worst frame t=1.00s, error 2.15 mm, 100% of it axial
+  bevel     seed 3:  median axial 0.41  transverse 0.14  elevational 0.06 mm
+                     worst frame t=1.95s, error 3.64 mm, 100% of it axial
+
+  Across 6 runs the worst frame is 100% axial (median).
+  Worst-frame times: 1.90, 0.95, 0.95, 1.70, 1.00, 1.95 s
+
+  Reading: the excursions are motion of the tip ALONG the shaft, not
+  loss of the shaft.  That is the softest direction of the likelihood
+  (exp6) and it is soft for a real reason -- a needle sliding inside its
+  own silhouette barely changes the image, and the only evidence for
+  where the tip is, is the intensity fall-off at one end.
+
+  The 2-D detector does NOT have this failure, because it does not
+  estimate the tip: it reports the end of the bright run, which is a
+  direct measurement of the very feature the model has to infer.  The
+  practical conclusion is that the two should be combined -- the
+  detector's endpoint is a cheap, nearly unbiased measurement of the
+  axial coordinate, and feeding it as an observation would remove the
+  one direction where the geometric tracker is weakest.
+
+-> results/exp11_error_modes.json

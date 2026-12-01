@@ -1,0 +1,23 @@
+.venv/
+.DS_Store
+__pycache__/
+*.pyc
+.pytest_cache/
+# Word lock files
+~$*
+# Background reading and drafts kept alongside the study but not part of it.
+# Nothing in gr24_needle/, experiments/ or tests/ reads anything in here.
+local-docs/
+
+# step 4: raw per-element RF from k-Wave (hundreds of MB; the beamformed frames are kept)
+results/exp15_kwave/raw/
+results/exp15_kwave_diag.npz
+results/exp15_kwave_calib*.npz
+results/exp15_kwave*_call.txt
+results/exp15_kwave*_progress.json
+
+# The paper is distributed on arXiv only and is not part of the GitHub repository.
+paper/
+
+# Console logs of the experiments; the numbers are in results/*.json.
+results/*_log.txt

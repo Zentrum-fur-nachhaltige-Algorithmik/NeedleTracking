@@ -1,0 +1,74 @@
+{
+ "bevel/s1": {
+  "corr_kwave_vs_vis": 0.9042277999008805,
+  "corr_synthetic_vs_vis": -0.13646668869651998
+ },
+ "bevel/s2": {
+  "corr_kwave_vs_vis": 0.8023331959715523,
+  "corr_synthetic_vs_vis": 0.5261908324426554
+ },
+ "bevel/s3": {
+  "corr_kwave_vs_vis": 0.7696281383761299,
+  "corr_synthetic_vs_vis": 0.7486834416994639
+ },
+ "dropout/s1": {
+  "corr_kwave_vs_vis": 0.9834768982049112,
+  "corr_synthetic_vs_vis": 0.9218640057459021
+ },
+ "dropout/s2": {
+  "corr_kwave_vs_vis": 0.9870117188143644,
+  "corr_synthetic_vs_vis": 0.9723163531419953
+ },
+ "dropout/s3": {
+  "corr_kwave_vs_vis": 0.9888865784399581,
+  "corr_synthetic_vs_vis": 0.9508888530437772
+ },
+ "exit_cv/s1": {
+  "corr_kwave_vs_vis": 0.9822001210044728,
+  "corr_synthetic_vs_vis": 0.9498723709142102
+ },
+ "exit_cv/s2": {
+  "corr_kwave_vs_vis": 0.9850734707272076,
+  "corr_synthetic_vs_vis": 0.9737055957988743
+ },
+ "exit_cv/s3": {
+  "corr_kwave_vs_vis": 0.9818942317580635,
+  "corr_synthetic_vs_vis": 0.9590900232737948
+ },
+ "in_plane/s1": {
+  "corr_kwave_vs_vis": null,
+  "corr_synthetic_vs_vis": null
+ },
+ "in_plane/s2": {
+  "corr_kwave_vs_vis": null,
+  "corr_synthetic_vs_vis": null
+ },
+ "in_plane/s3": {
+  "corr_kwave_vs_vis": null,
+  "corr_synthetic_vs_vis": null
+ },
+ "oblique/s1": {
+  "corr_kwave_vs_vis": 0.8518889239944488,
+  "corr_synthetic_vs_vis": -0.07345716861040198
+ },
+ "oblique/s2": {
+  "corr_kwave_vs_vis": 0.6886077730336562,
+  "corr_synthetic_vs_vis": 0.40069049028461223
+ },
+ "oblique/s3": {
+  "corr_kwave_vs_vis": 0.7487421595461408,
+  "corr_synthetic_vs_vis": 0.6212308554242761
+ },
+ "steep/s1": {
+  "corr_kwave_vs_vis": null,
+  "corr_synthetic_vs_vis": null
+ },
+ "steep/s2": {
+  "corr_kwave_vs_vis": null,
+  "corr_synthetic_vs_vis": null
+ },
+ "steep/s3": {
+  "corr_kwave_vs_vis": null,
+  "corr_synthetic_vs_vis": null
+ }
+}

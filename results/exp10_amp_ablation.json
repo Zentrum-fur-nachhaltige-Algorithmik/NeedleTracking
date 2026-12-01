@@ -1,0 +1,52 @@
+{
+  "rows": [
+    {
+      "regime": "in_plane",
+      "amplitude": "calibrated (offline)",
+      "med": 0.29748502312833114,
+      "p90": 0.7474165455663622,
+      "dir": 0.33655939876071705,
+      "amp": 0.92
+    },
+    {
+      "regime": "in_plane",
+      "amplitude": "fitted once at bootstrap",
+      "med": 0.40568240176645365,
+      "p90": 0.6846352852016935,
+      "dir": 0.48018839273827196,
+      "amp": 1.427957342209898
+    },
+    {
+      "regime": "in_plane",
+      "amplitude": "left free every frame",
+      "med": 0.41694287642861605,
+      "p90": 1.4333090399755128,
+      "dir": 0.4876648975292437,
+      "amp": 0.6276643188688649
+    },
+    {
+      "regime": "exit_cv",
+      "amplitude": "calibrated (offline)",
+      "med": 0.30412775700703004,
+      "p90": 0.3931010326423365,
+      "dir": 0.4429508608150912,
+      "amp": 0.92
+    },
+    {
+      "regime": "exit_cv",
+      "amplitude": "fitted once at bootstrap",
+      "med": 0.5454028834841317,
+      "p90": 1.5906611186065087,
+      "dir": 0.15680471002292606,
+      "amp": 0.42561988531764877
+    },
+    {
+      "regime": "exit_cv",
+      "amplitude": "left free every frame",
+      "med": 0.3901836007665014,
+      "p90": 1.6243198008527597,
+      "dir": 0.436793733663867,
+      "amp": 0.45048106681289574
+    }
+  ]
+}

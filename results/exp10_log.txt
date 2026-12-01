@@ -1,0 +1,19 @@
+
+============================================================================
+E10  amplitude free vs calibrated, at azimuth 0 (degeneracy live)
+============================================================================
+      regime                  amplitude   tip3d med      p90   dir med   amp est
+    in_plane       calibrated (offline)        0.30     0.75      0.34      0.92
+    in_plane   fitted once at bootstrap        0.41     0.68      0.48      1.43
+    in_plane      left free every frame        0.42     1.43      0.49      0.63
+     exit_cv       calibrated (offline)        0.30     0.39      0.44      0.92
+     exit_cv   fitted once at bootstrap        0.55     1.59      0.16      0.43
+     exit_cv      left free every frame        0.39     1.62      0.44      0.45
+
+  True amplitude is 0.92 in every row.  `exit_cv` starts 0.9 mm out of
+  plane, so a bootstrap fit there charges the missing visibility to the
+  gain; `in_plane` starts in the slice and the fit is sound.  This is the
+  operational rule that follows from exp7.3: calibrate the amplitude
+  offline, or bootstrap only on a frame where the shaft is in the plane.
+
+-> results/exp10_amp_ablation.json

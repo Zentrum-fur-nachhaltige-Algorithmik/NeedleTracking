@@ -1,0 +1,44 @@
+{
+  "claims": [
+    {
+      "claim": "Sigma_3D(t0), pure denominator, is rank 1",
+      "result": "median lam2/lam1 = 1.05e-16, max = 1.63e-14",
+      "n": "2000 configs"
+    },
+    {
+      "claim": "Sigma_3D(t0), shutter denominator, is rank 2",
+      "result": "median lam2/lam1 = 3.31e-02, min = 1.32e-07",
+      "n": "2000 configs"
+    },
+    {
+      "claim": "second eigendirection is v_hat  [sigma_ab = 0, narrow shutter]",
+      "result": "min |cos| = 1.000000000, median 1.000000000",
+      "n": "3000, 1+c >= 0.2"
+    },
+    {
+      "claim": "second eigenvalue is sigma_tmp^2 |v|^2  [sigma_ab = 0, narrow shutter]",
+      "result": "median ratio 0.999862, p1 0.991724, p99 1.000000",
+      "n": "3000 configs"
+    },
+    {
+      "claim": "second eigendirection is v_hat  [general Sigma_k and shutter]",
+      "result": "min |cos| = 0.008786496, median 0.999529311",
+      "n": "3000, 1+c >= 0.2"
+    },
+    {
+      "claim": "second eigenvalue is sigma_tmp^2 |v|^2  [general Sigma_k and shutter]",
+      "result": "median ratio 0.884714, p1 0.098473, p99 0.999649",
+      "n": "3000 configs"
+    },
+    {
+      "claim": "transverse drift equals dt * (-(pxq)/(1+p.q))",
+      "result": "max relative error 6.31e-14",
+      "n": "5000, 1+c >= 0.05"
+    },
+    {
+      "claim": "axial drift equals sigma_ab / (sigma_bb * lam)",
+      "result": "max relative error 1.25e-12",
+      "n": "5000 configs"
+    }
+  ]
+}

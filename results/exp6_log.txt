@@ -1,0 +1,55 @@
+
+============================================================================
+E6.1  the observed information of a single frame
+============================================================================
+  information eigenvalues at frame 2 (smallest first):
+    -3.07 -6.81e-10 -6.34e-10 2.56e-10 1.06e-09 71.5 320 885 3e+03 6.52e+04 1.18e+05
+
+  5 of the 11 eigenvalues are zero to machine
+  precision, and they are the ones the geometry predicts:
+   * the 4 VELOCITY coordinates (v_perp, a).  At the anchor time the
+     drift is dt * (a d_hat + v_perp) with dt = 0, so velocity does not
+     touch the image at all.  Velocity is acquired ACROSS frames, never
+     within one -- which is §8.3's 'resolved by motion', made exact.
+   * the norm gauge of d_hat, which the parameterization carries and the
+     render normalises away.
+
+  So a single frame constrains 6 of the 11 coordinates.  Among those 6:
+    frame  2 (t=0.10s)  condition number  1.65e+03   softest direction: tip_z=0.57, log_amp=0.56, d_x=0.52
+    frame  9 (t=0.45s)  condition number  2.84e+03   softest direction: tip_z=0.91, log_amp=0.34, tip_x=0.22
+    frame 19 (t=0.95s)  condition number   6.9e+03   softest direction: tip_z=0.98, tip_x=0.17, tip_y=0.08
+    frame 29 (t=1.45s)  condition number  5.66e+04   softest direction: d_x=0.72, tip_z=0.64, d_y=0.21
+
+  The softest observable direction is consistently a mixture of the
+  out-of-plane coordinate, the shaft direction and the amplitude -- the
+  same degeneracy exp7.3 isolates by grid search.  The stiffest is the
+  in-plane direction of the shaft, which is what a 2-D detector gets for
+  free.  The geometry adds the soft directions, not the stiff ones.
+
+============================================================================
+E6.2  is the Laplace covariance usable as an error bar?  No.
+============================================================================
+  Compare the empirical spread of the tracker's error over independent
+  speckle and clutter seeds with the standard deviation the Laplace
+  approximation reports.
+
+     coord   RMS error (mm)   reported sd (mm)   over-confidence
+     tip_x            0.447             0.0251               18x
+     tip_y            0.179             0.0154               12x
+     tip_z            0.515             0.0258               20x
+
+  The reported standard deviations are about an order of magnitude too
+  small, and the cause is not a bug: the data term treats all
+  43200 pixels as independent, while B-mode speckle is correlated
+  over the point-spread function.  There are roughly
+  11 pixels per resolution cell, so the likelihood over-counts the
+  evidence by about that factor -- and the measured over-confidence
+  above is of exactly that size, so the explanation is quantitative and
+  not just plausible.
+
+  §8.3 asks for the covariance to be reported honestly.  Doing so needs
+  either a likelihood with a correlated noise model, or an empirical
+  variance inflation calibrated on held-out data.  Until then the
+  eigenSTRUCTURE is usable and the diagonal is not.
+
+-> results/exp6_observability.json

@@ -1,0 +1,23 @@
+
+============================================================================
+E8  Appendix A, re-checked against the library itself
+============================================================================
+  Sigma_3D(t0), pure denominator, is rank 1               median lam2/lam1 = 1.05e-16, max = 1.63e-14
+                                                          (2000 configs)
+  Sigma_3D(t0), shutter denominator, is rank 2            median lam2/lam1 = 3.31e-02, min = 1.32e-07
+                                                          (2000 configs)
+  second eigendirection is v_hat                          min |cos| = 0.011854852
+                                                          (3000 configs, 1+c >= 0.2)
+  second eigenvalue equals sigma_tmp^2 |v|^2              median ratio 0.876533, p1 0.090128, p99 0.999714
+                                                          (3000 configs)
+  transverse drift equals dt * (-(pxq)/(1+p.q))           max relative error 7.51e-14
+                                                          (5000, 1+c >= 0.05)
+  axial drift equals sigma_ab / (sigma_bb * lam)   [NEW]  max relative error 7.12e-13
+                                                          (5000 configs)
+
+  Every Appendix A claim reproduces against the library code paths, at
+  the same sample sizes.  The last row is not in Appendix A: it is the
+  axial half of the drift decomposition (finding F1), which is what
+  makes a needle inserted along its own axis representable at all.
+
+-> results/exp8_appendixA.json
